@@ -115,3 +115,6 @@ nav:
       - R3 - A Standards-Backed Path to cFS:
           - One Bit, Zero Telemetry, and an Unknown Command That Ran: engineering-stories/r3-eds-cfs/index.md
           - Technical Deep Dive: engineering-stories/r3-eds-cfs/technical-deep-dive.md
+      - "R4: SAFE Is Not Ready":
+          - SAFE Is Not Ready: engineering-stories/r4-safe-is-not-ready/index.md
+          - Technical Deep Dive: engineering-stories/r4-safe-is-not-ready/technical-deep-dive.md

@@ -12,7 +12,7 @@ This repository is the shared public engineering environment around a representa
 It has two complementary purposes:
 
 1. **Reference Mission** - a canonical, synthetic mission model used to exercise OrbitFabric Core and OrbitFabric Studio.
-2. **Engineering Stories** - reproducible technical investigations that select a meaningful slice of that mission and test it against real engineering tools, runtimes and integration boundaries.
+2. **Engineering Stories** - technical investigations that exercise a bounded mission model or mission slice against real engineering tools, runtimes and integration boundaries.
 
 It is not flight software, not a spacecraft simulator, not a real mission configuration and not a ground segment.
 
@@ -27,6 +27,8 @@ It is not flight software, not a spacecraft simulator, not a real mission config
 - [R2 Story: One Intent, Two Executions](https://orbitfabric.github.io/orbitfabric-reference-mission/engineering-stories/r2-pwnsat/)
 - [R3 Story: One Bit, Zero Telemetry, and an Unknown Command That Ran](https://orbitfabric.github.io/orbitfabric-reference-mission/engineering-stories/r3-eds-cfs/)
 - [R3 Technical Deep Dive](https://orbitfabric.github.io/orbitfabric-reference-mission/engineering-stories/r3-eds-cfs/technical-deep-dive/)
+- [R4 Story: SAFE Is Not Ready](docs/engineering-stories/r4-safe-is-not-ready/index.md)
+- [R4 Technical Deep Dive](docs/engineering-stories/r4-safe-is-not-ready/technical-deep-dive.md)
 
 ## Two pillars
 
@@ -167,6 +169,15 @@ The source-native P3 verdict is **CHARACTERIZATION PASS** with prospective autom
 - [Read the R3 Engineering Story](https://orbitfabric.github.io/orbitfabric-reference-mission/engineering-stories/r3-eds-cfs/)
 - [Read the native Technical Deep Dive](https://orbitfabric.github.io/orbitfabric-reference-mission/engineering-stories/r3-eds-cfs/technical-deep-dive/)
 - [Inspect R3 source and evidence package](engineering-stories/03-standards-backed-path-to-cfs/)
+
+## R4 - SAFE Is Not Ready
+
+R4 examines the distinction between spacecraft behavior, admitted observations and a bounded recovery assessment through a host-SIL collaboration with Gonçalo Dessin das Graças, creator and maintainer of OpenOBSW and OpenSVF. The consolidated experiment passed locally; clean-checkout live CLI reproduction and independent joint acceptance remain pending.
+
+- [Read the R4 Engineering Story](docs/engineering-stories/r4-safe-is-not-ready/index.md)
+- [Inspect the R4 Technical Deep Dive](docs/engineering-stories/r4-safe-is-not-ready/technical-deep-dive.md)
+- [Inspect the R4 Reference Project guide and visual provenance](engineering-stories/04-safe-is-not-ready/)
+
 
 ## Repository layout
 
