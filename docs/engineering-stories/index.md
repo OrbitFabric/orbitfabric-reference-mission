@@ -75,8 +75,8 @@ The published product's historical P0-P3 native evidence is inspectable through 
 
 The fourth Engineering Story examines what a spacecraft's reported SAFE mode and available telemetry can actually establish about thermal recovery. It combines OrbitFabric, OpenOBSW and OpenSVF in a collaborative host-SIL experiment using a dedicated synthetic thermal demonstrator, rather than a slice of the canonical Reference Mission.
 
-The consolidated December 3, 2026 run passed locally. It distinguishes a supported thermal violation, supported clearance and incomplete retained evidence, and demonstrates a separate later assessment after a native read-only observation request. Independent reproduction and joint acceptance remain pending; the result does not authorize SAFE exit or operational recovery.
+The December 9, 2026 C+ rerun on OpenSVF v1.4.0 passed locally through the public CLI from a clean checkout; the original December 3 evidence is retained. It distinguishes a supported thermal violation, supported clearance and incomplete retained evidence, and demonstrates a separate later assessment after a native read-only observation request. Independent reproduction and joint acceptance remain pending; the result does not authorize SAFE exit or operational recovery.
 
 - [Read the R4 Engineering Story](r4-safe-is-not-ready/index.md)
 - [Inspect the R4 Technical Deep Dive](r4-safe-is-not-ready/technical-deep-dive.md)
-- [Inspect the pinned executable Reference Project](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56/experiments/g1)
+- [Inspect the pinned executable Reference Project](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1)

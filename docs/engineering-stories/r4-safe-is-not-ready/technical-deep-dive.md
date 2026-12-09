@@ -2,26 +2,28 @@
 
 *Source identity, native observations, assessment and evidential boundaries*
 
-This companion to [SAFE Is Not Ready](index.md) provides the technical basis of the article. The five figures are kept in the main narrative; this document supplies the corresponding source identities, data representations, admission rules and limits. It distinguishes the historical A/B/C captures from the enhanced C+ local execution recorded on 3 December 2026. All claims concern the selected host software-in-the-loop (host-SIL) configuration. The consolidated candidate remains under independent and joint review.
+This companion to [SAFE Is Not Ready](index.md) provides the technical basis of the article. The five figures are kept in the main narrative; this document supplies the corresponding source identities, data representations, admission rules and limits. It distinguishes the historical A/B/C captures from the original 3 December C+ execution and the 9 December 2026 rerun on OpenSVF v1.4.0. Unless otherwise stated, C+ evidence below refers to the latter. All claims concern the selected host software-in-the-loop (host-SIL) configuration. The consolidated candidate remains under independent and joint review.
 
 ## 1. Source and execution baseline
 
-The primary review source is [PoC PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). The original retained evidence baseline is [commit `8766d25`](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/8766d25f6453a420bc059b32620cd927a949059b), tree `0ed3e2b3a7782479383c787e483d1e206fed375a`. The consolidated experiment and CLI source in the published history is commit `62b0c20d7e911287cc50fac00056932c41d83824`. The later [documentation-aligned review baseline `b091f25`](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56), tree `80f1f82a2acc03854c6794ffc49d7e42aaf4e9e3`, retains the same operational reader, console, model, frozen evaluator, fixtures and original evidence. Its historical C+ runner differs only in report punctuation. The evidence citations below retain the original evidence pin; reproduction instructions use the later documentation-aligned revision. No additional runtime execution is implied by these editorial changes. The original evidence index records a pre-publication source identifier (`57533c085998bd82e32d133e467c302780511743`) that is not resolvable through the published repository. It is retained as historical metadata; the public reproduction instructions use the published revision, and the original evidence is not relabelled.
+The primary review source is [PoC PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). The [3 December evidence](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4) and its [documentation-aligned reader revision](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56) are preserved unchanged. The 9 December C+ rerun was executed from a clean checkout of [`c6d2522`](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/c6d2522aa2719059832de76224caabb9a9fbfd47), tree `5bcca4f1e0416dbe194bcbc91c33fd012e7c94de`. The [consolidated review commit `3589555`](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf) adds the [new evidence subset](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16) and aligns the guides; it does not modify the executed implementation. Reproduction instructions use this consolidated commit. The original evidence index contains a pre-publication source identifier (`57533c085998bd82e32d133e467c302780511743`) that is not resolvable through the published repository. This historical metadata and the original evidence remain unmodified.
 
 | Component | Exact revision or identity | Responsibility |
 | --- | --- | --- |
 | [OpenOBSW v0.20](https://github.com/lipofefeyt/openobsw/tree/a4c56715cbf57e34d7812b71a4d5f32cf9285b18) | `a4c56715cbf57e34d7812b71a4d5f32cf9285b18` | Executable host onboard behaviour and native SRDB |
-| [OpenSVF v1.3.0](https://github.com/lipofefeyt/opensvf/tree/9bf3f3a29696f695a6406080ad4436cb4a5154fc) | `9bf3f3a29696f695a6406080ad4436cb4a5154fc` | Thermal stimulus, native TC submission and parsed TM acquisition |
+| [OpenSVF v1.4.0](https://github.com/lipofefeyt/opensvf/tree/2379d071fd54e00a84397151f94fddbedb50d3a5) | `2379d071fd54e00a84397151f94fddbedb50d3a5` | Thermal stimulus, native TC submission and parsed TM acquisition, including TC-sync accounting |
 | [OrbitFabric Core producer](https://github.com/OrbitFabric/orbitfabric/tree/d0206f11d31922581a05b96ee76d05bf7b0d6870) | 1.3.0, `d0206f11d31922581a05b96ee76d05bf7b0d6870` | Validated G1 mission contract and Integration Input Set |
-| [OrbitFabric Core adapter host](https://github.com/OrbitFabric/orbitfabric/tree/4377d6656c62aa1dc19a7ed81d2de872b6b22ccd) | 1.2.0, `4377d6656c62aa1dc19a7ed81d2de872b6b22ccd` | Managed installation and supported adapter execution context |
+| [OrbitFabric Core adapter host](https://github.com/OrbitFabric/orbitfabric/tree/4377d6656c62aa1dc19a7ed81d2de872b6b22ccd) | 1.2.0, `4377d6656c62aa1dc19a7ed81d2de872b6b22ccd` | Managed installation and guarded adapter execution context |
 | [OrbitFabric Core Catalog host](https://github.com/OrbitFabric/orbitfabric/tree/8037759580f251714b3d0ddd9b5ed7058e161d3c) | 1.4.0, `8037759580f251714b3d0ddd9b5ed7058e161d3c` | Published adapter acquisition |
 | [Official adapter v0.1.2](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/releases/tag/v0.1.2) | `d6d9cdac7c8e9f37fee8336668b4c49b50e45151` | Existing native target binding |
 | [Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog/tree/40fd0ada2019d5eb4a23985b2264708ec676ae91) | `40fd0ada2019d5eb4a23985b2264708ec676ae91` | Release resolution |
 | Experimental evaluator | v0.4, frozen in PoC | Four bounded assessment predicates and aggregate verdict |
 
-The separate Core revisions serve distinct roles; a matching product version alone is not sufficient to substitute another source or runtime. The published adapter is acquired as a release wheel rather than rebuilt from the repository. The receipt excerpts record the wheel SHA-256 `020149135c96bc0eb063095dd128d7378cb301b8e1bc7fee81ef76a4af5c0695` and release descriptor SHA-256 `254d2a7dbc85178f8e6c64da113bf2a5c14f5a96bea1234f72a26a8b3754a7af`.
+The separate Core revisions serve distinct roles; a matching product version alone is not sufficient to substitute another source or runtime. The published adapter is acquired as a release wheel rather than rebuilt from the repository. The 9 December receipt excerpts record the wheel SHA-256 `020149135c96bc0eb063095dd128d7378cb301b8e1bc7fee81ef76a4af5c0695` and release descriptor SHA-256 `254d2a7dbc85178f8e6c64da113bf2a5c14f5a96bea1234f72a26a8b3754a7af`.
 
-The native binary is `obsw_sim`, built with CMake Release, Ninja, `OBSW_BUILD_SIM=ON`, `OBSW_BUILD_TESTS=OFF`, GCC 13.3.0 on Ubuntu 24.04 / WSL2 x86_64. The final run's [build record](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4/r0-build-record.json) records:
+Versioned documentation: [OpenOBSW v0.20](https://openobsw.readthedocs.io/en/v0.20/) and [OpenSVF v1.4.0](https://opensvf.readthedocs.io/en/v1.4.0/). The original 3 December run used OpenSVF v1.3.0 (`9bf3f3a29696f695a6406080ad4436cb4a5154fc`); the frozen A/B/C inputs retain their original identities.
+
+The native binary is `obsw_sim`, built with CMake Release, Ninja, `OBSW_BUILD_SIM=ON`, `OBSW_BUILD_TESTS=OFF`, GCC 13.3.0 on Ubuntu 24.04 / WSL2 x86_64. The final run's [build record](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/r0-build-record.json) records:
 
 ```text
 obsw_sim SHA-256:
@@ -32,13 +34,13 @@ Gonçalo Dessin das Graças, creator and maintainer of OpenOBSW and OpenSVF, ind
 
 ## 2. Mission model and adapter-owned binding
 
-See [Figure 1](index.md#2-three-projects-complementary-engineering-responsibilities) for the ownership boundaries and [Figure 2](index.md#3-connecting-mission-semantics-to-existing-flight-software) for the declared thermal fault. The latter is an AI-assisted editorial reconstruction from the actual Studio Context Map and Entity Inspector, not a byte-identical screenshot or runtime result. The Mission Model and native binding below remain the authoritative sources.
+See [Figure 1](index.md#2-three-projects-complementary-engineering-responsibilities) for the ownership boundaries and [Figure 2](index.md#3-connecting-mission-semantics-to-existing-flight-software) for the declared thermal fault. The latter is an AI-assisted editorial illustration in the updated Studio visual style, not a runtime screenshot or runtime result. The Mission Model and native binding below remain the authoritative sources.
 
 The [nine-file G1 Mission Model](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/mission) has identity `safe_thermal_evidence_demo`, model version `0.1.0`, and represents a synthetic 3U technology demonstrator. Its only subsystem is `obc`. It declares the modes NOMINAL and SAFE, one thermal fault, two telemetry entities and two events. The command and packet collections are intentionally empty. Native setup and observation TCs are host-SIL experiment actions, not generated mission commands.
 
 The declaration `obc.thermal_high_fault` observes `obc.temperature_raw > 1250`, emits `obc.thermal_hard_limit`, and specifies SAFE as the fault recovery target with no automatic commands. NOMINAL is the declared initial experimental condition, not a claim about the native boot state.
 
-The official adapter's `existing_target_bindings` operation uses an explicit profile and the Core Integration Input Set. The consolidated guarded execution resolves four existing targets, with no new identifier allocation. The historical PoC-local binding is retained for regression, not used as a parallel operational integration.
+The official adapter's `existing_target_bindings` operation uses an explicit profile and the Core Integration Input Set. The consolidated guarded execution resolves four existing targets, with no new identifier allocation. For the 9 December rerun, the PoC-local profile v0.2.1 changes only the OpenSVF source pin and profile version. Its comparator uses the unchanged released host guard and the original sealed oracle v2; all four binding semantics are unchanged. The delta is specific to this experiment, not a new supported adapter product qualification. The historical PoC-local binding is retained for regression, not used as a parallel operational integration.
 
 | Core domain and ID | Native target | Observation representation |
 | --- | --- | --- |
@@ -56,10 +58,10 @@ Core Integration Input Set SHA-256:
 578f6f8a0d390ac77d4d318ebc8343dab2487d565dde15af1ed395fcc7a5439b
 
 Existing-target binding SHA-256:
-43496cc938be5bf1f344b225259f254d07d1b6084d1b46cec7bc254ae56e63a0
+84c1606521896ee74c846739354fe9c4c5d7bc6baa6b39bdc628f0a9a947495e
 ```
 
-Source: [Integration Result](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4/attempts/g1/integration_result.json) and [binding artifact](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4/attempts/g1/existing_target_bindings.json). See also the [adapter product README](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/tree/d6d9cdac7c8e9f37fee8336668b4c49b50e45151), which distinguishes binding from additive projection and verification projection.
+Source: [Integration Result](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/attempts/g1/integration_result.json) and [binding artifact](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/attempts/g1/existing_target_bindings.json). See also the [adapter product README](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter/tree/d6d9cdac7c8e9f37fee8336668b4c49b50e45151), which distinguishes binding from additive projection and verification projection.
 
 ## 3. What is observed, and by whom
 
@@ -77,7 +79,7 @@ Source: [Integration Result](https://github.com/OrbitFabric/spacecraft-recovery-
 
 The TM listener records packet index, phase, simulated acquisition time, OBT, APID, sequence count, service, subservice and application-data bytes in hexadecimal. This is parsed-TM evidence, not raw transport frames. `ThermalHarness` and selected helpers are reused from the pinned upstream test fixture; their private fixture access and host PID are intentional PoC dependencies, not public API guarantees or onboard evidence.
 
-For the pinned 0.1 s timestep, HK1 and HK3 are emitted every ten sensor frames. HK3 contains a mode byte and a four-byte onboard-time payload; the evaluator checks the relation to the packet header OBT and nearby time anchors. Host-sim OBT advances using sensor-frame time deltas, so this is not independent time-source validation. The listener's simulated timestamp records the tick of acquisition, which cannot be assumed equivalent to generation time on an asynchronous target.
+For the pinned 0.1 s timestep, HK1 and HK3 are emitted every ten sensor frames. HK3 begins with a mode byte and a four-byte onboard-time payload (the full set contains seven parameters); the evaluator checks the relation to the packet header OBT and nearby time anchors. Host-sim OBT advances using sensor-frame time deltas, so this is not independent time-source validation. The listener's simulated timestamp records the tick of acquisition, which cannot be assumed equivalent to generation time on an asynchronous target.
 
 ## 4. Frozen assessment policy
 
@@ -92,7 +94,7 @@ The four policy predicates are:
 | `safe_mode_observation` | Sufficient HK3 coverage, healthy reported capture and all retained values SAFE | Non-SAFE HK3 or event `0x0005` is VIOLATED; otherwise insufficient support is UNKNOWN |
 | `capture_coverage` | Both HK windows covered and required reported link indicators healthy | Otherwise UNKNOWN |
 
-The policy requires at least five samples per five-second interval per HK set, with gaps between the interval endpoints and successive observations bounded by 1.2 s. The health predicate checks reported dropped TM, sensor-frame desynchronisation, undecoded HK and absence of simulator exit status. These checks are bounded to the pinned implementation and do not assert transport completeness.
+The policy requires at least five samples per five-second interval per HK set, with gaps between the interval endpoints and successive observations bounded by 1.2 s. The frozen health predicate checks reported dropped TM, sensor-frame desynchronisation, undecoded HK and absence of simulator exit status. The new C+ acquisition admission additionally requires the explicit integer TC-sync counter to be zero. The frozen policy itself is unchanged. These checks are bounded to the pinned implementation and do not assert transport completeness.
 
 Aggregation is deterministic: any VIOLATED criterion yields `NOT_ADMISSIBLE`; all SATISFIED yields `ADMISSIBLE`; the remaining cases yield `INDETERMINATE`. The broader proposed requirement families RC-01 through RC-05 in [G1 issue #4](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/4) are not all established by those four predicates. In particular RC-03 (no recurrence) remains partial, RC-04 (other relevant subsystem health) is not demonstrated, and RC-05 is bounded by the available parsed-TM provenance and observation coverage.
 
@@ -118,7 +120,7 @@ Reported zero source drops remain possible in C because the omissions are post-c
 
 [Figure 4 in the Engineering Story](index.md#7-c-turning-insufficient-evidence-into-a-new-observation) illustrates the two assessment windows and isolated request interval. The source and admitted views remain distinct.
 
-Run ID: `g1-cplus-ad7a0ff089f4`, 3 December 2026. Recorded simulator PID: `199191`, one initialization and one teardown. The PoC checks that the same process remains active, the source prefix remains unchanged and the second acquisition begins after the first assessment and intervening request. Simulation does not advance during the first assessment; the PID is host evidence, not a spacecraft process identifier.
+Run ID: `g1-cplus-db3c1d041d16`, 9 December 2026. Recorded simulator PID: `289697`, one initialization and one teardown. The PoC checks that the same process remains active, the source prefix remains unchanged and the second acquisition begins after the first assessment and intervening request. Simulation does not advance during the first assessment; the PID is host evidence, not a spacecraft process identifier.
 
 | Simulated time | Native or PoC action |
 | --- | --- |
@@ -142,11 +144,11 @@ The active request is `TC(20,3)` for parameter `0x0001`, TC sequence count 3, TC
 | 71 | TM(20,2), parameter report, held value 650 | Exact parameter ID in isolated single-request interval |
 | 72 | TM(1,7), completion | Full TC identity including sequence |
 
-The returned held parameter is not a new independent sensor measurement. The runner also checks increments in sent, accepted and completed TC counters and absence of additional rejections. This proves the bounded read-only exchange, not total transport completeness. Its purpose is to establish a native observation action before fresh passive acquisition, not to substitute one query for five missing HK reports.
+TM(20,2) and HK1 read the same held parameter slot on this host simulator. The query adds command-path and liveness evidence, not a new independent sensor measurement. The runner also checks increments in sent, accepted and completed TC counters and absence of additional rejections. This proves the bounded read-only exchange, not total transport completeness. Its purpose is to establish a native observation action before fresh passive acquisition, not to substitute one query for five missing HK reports.
 
 ### 6.2 Sequence and event evidence
 
-All housekeeping TM(3,25) in this host configuration share one S3 counter context, even though several independent service counters exist under APID `0x103`. Continuity is assessed only within that context.
+All housekeeping TM(3,25) in this host configuration share one S3 counter context, even though several independent service counters exist under APID `0x103`. Continuity is assessed only within that context on OpenOBSW v0.20. From v0.21 the TM store assigns one packet sequence count across all TM on the APID, in downlink order; a refused packet consumes a count, exposing a gap. For that version the continuity check must span all TM on APID `0x103`. The PUS message type counter (bytes 9-10, modulus `1 << 16`) can provide a secondary S3-only view; it counts per service context, not per service. The host simulator uses two S5 contexts, so the counter is not a general S5 continuity check. The current experiment does not migrate OpenOBSW.
 
 | View or source | S3 counts | Observed result |
 | --- | --- | --- |
@@ -163,7 +165,16 @@ No parsed S5 events were observed in the full post-clearance stream. The runner 
 
 The temperature and validity ports (`dhs.obc_thermal.temperature_raw`, `dhs.obc_thermal.status`) are recorded through ParameterStore subscriptions. On the pinned fixture there are two writes per port per tick (tick-start and tick-end mirror). Thus 160 simulated ticks produce 640 writes, rather than 640 independent sensor samples. The post-clearance 110 ticks are checked for nominal temperature and valid status. These are simulator-side writes, not independently captured sensor frames.
 
-The final LinkHealth reports 110 received and parsed TM, zero TM drops, zero recorded desynchronisations, zero undecoded HK, four sent / accepted / completed TCs and no simulator exit status during assessment. In OpenSVF 1.3.0, `desyncs` does not count missed TC sync bytes. [OpenSVF PR #219](https://github.com/lipofefeyt/opensvf/pull/219) introduced `tc_syncs_missed` for the subsequent 1.4.0 line; that fix is not part of this historical execution. Passive-window separation and native reply correlation are compensating evidence, not a raw-wire guarantee.
+The final LinkHealth reports 110 received and parsed TM, zero TM drops, zero recorded sensor-frame desynchronisations, zero undecoded HK, four sent / accepted / completed TCs and no simulator exit status during assessment. OpenSVF v1.3.0 did not count missed TC sync bytes at all; its `desyncs` counted sensor-frame synchronisation losses. [OpenSVF PR #219](https://github.com/lipofefeyt/opensvf/pull/219), identified during review of this PoC, merged on 27 November 2026 and was included in v1.4.0 on 29 November. The 3 December execution was pinned to v1.3.0. The 9 December rerun uses v1.4.0 and extends PoC-side `check_link_counters` without modifying the frozen evaluator. A missing, non-integer or nonzero `tc_syncs_missed` rejects the run. The actual cumulative checkpoint values are:
+
+| Checkpoint | Parsed TM | Completed TC | `tc_syncs_missed` |
+| --- | --- | --- | --- |
+| First assessment | 70 | 3 | 0 |
+| Before isolated request | 70 | 3 | 0 |
+| After isolated request | 79 | 4 | 0 |
+| Second assessment | 110 | 4 | 0 |
+
+All four checkpoints report healthy link status, zero TM drops, zero sensor-frame desyncs and zero undecoded HK. The explicit counter check and correlated responses strengthen the acquisition evidence but do not constitute authenticated raw-wire custody.
 
 ### 6.4 Final assessments
 
@@ -177,11 +188,11 @@ The final LinkHealth reports 110 received and parsed TM, zero TM drops, zero rec
 
 The second interval begins 6 s after clearance. The first result is retained unchanged. A separate reader decodes observations using the adapter's representation artifact and compares them with the original frozen verdicts and observed fields; it does not introduce another assessment policy.
 
-Primary sources: [full parsed capture](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4/final-run/g1-cplus-full-capture.json), [assessments](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4/final-run/g1-cplus-assessments.json), [run report](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4/final-run/G1_CPLUS_REPORT.md) and [adapter-driven decoded observations](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4/final-run/adapter-observation/R105_ADAPTER_DECODED_REPORT.md).
+Primary sources: [full parsed capture](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/final-run/g1-cplus-full-capture.json), [assessments](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/final-run/g1-cplus-assessments.json), [run report](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/final-run/G1_CPLUS_REPORT.md) and [adapter-driven decoded observations](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/final-run/adapter-observation/R105_ADAPTER_DECODED_REPORT.md).
 
 ## 7. Maintainer review and adopted design constraints
 
-The native implementation reviews from Gonçalo are preserved in [OpenOBSW review](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7228513287), [OpenSVF review](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7228174753) and [sync follow-up](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7228597839). The review identified held-value semantics, bounded S3 counters, timing limits, mode-exit events, the active query and the need to preserve continuous post-clear S5 observations. Those concerns are addressed in the enhanced PoC controls or explicitly retained as limitations.
+The native implementation reviews from Gonçalo are preserved in [OpenOBSW review](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7228513287), [OpenSVF review](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7228174753) and [sync follow-up](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7228597839). The review identified held-value semantics, bounded S3 counters, timing limits, mode-exit events, the active query and the need to preserve continuous post-clear S5 observations. Those concerns are addressed in the enhanced PoC controls or explicitly retained as limitations. The [8 December review](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7533055620) confirmed the substance of the results and requested the OpenSVF v1.4.0 rerun, which preserves the OpenOBSW v0.20 Release binary and the S3 continuity domain. The test helpers remain pinned fixture dependencies, not public API.
 
 Two proposed alternatives were not incorporated into the frozen policy. A naturally early first assessment was suggested instead of controlled HK1 omission; this experiment retains deliberate omission to isolate evidence availability at the fixed policy window. The HK2 cumulative SAFE-entry count was suggested to bound re-entry through a wider interval; it remains supplementary historical evidence and is not a mandatory verdict criterion. It would not by itself establish absence of thermal recurrence.
 
@@ -189,12 +200,12 @@ A general producer-owned Evidence Bundle v0.1 remains a design question in [G1 i
 
 ## 8. Reproduction and retained material
 
-Use the exact [documentation-aligned PoC source](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56) and the [operational reader guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/b091f25a233ce2ecb750a8dd7b7f8820bf755e56/experiments/g1/reader/README.md), rather than the historical 26 November instructions. Prerequisites include Linux/WSL, Python 3.12, Git, CMake, Ninja, C compiler, curl, unzip and access to public GitHub and Python package sources.
+Use the exact [consolidated PoC source](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf) and the [operational reader guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/reader/README.md), rather than the historical 26 November instructions. Prerequisites include Linux/WSL, Python 3.12, Git, CMake, Ninja, C compiler, curl, unzip and access to public GitHub and Python package sources.
 
 ```bash
 git clone https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc.git
 cd spacecraft-recovery-evidence-poc
-git checkout --detach b091f25a233ce2ecb750a8dd7b7f8820bf755e56
+git checkout --detach 358955540ccc86d1dee8d16fd62acba1a5a26dcf
 ```
 
 The user-facing entry point is shown in [Figure 5 of the Engineering Story](index.md#10-from-experiment-to-reproducible-reference-project), which reproduces the captured replay output rather than a new live execution. The command for a new run is:
@@ -205,7 +216,7 @@ The user-facing entry point is shown in [Figure 5 of the Engineering Story](inde
 ./experiments/g1/run.sh --verbose
 ```
 
-The command is provided by the consolidated source. Its seven presentation tests and replay against the original local evidence were verified separately; a new full execution of this entry point from a clean checkout is still pending. The recorded live run used the underlying reader workflow:
+The full public CLI passed locally on 9 December from a clean checkout of the executed source commit above, followed by a read-only replay. The consolidated source retains that implementation. The lower-level reader workflow remains available:
 
 ```bash
 export G1_WORK_ROOT=/absolute/new/g1-runtime
@@ -216,17 +227,18 @@ bash experiments/g1/reader/reproduce.sh --live
 
 Select a new writable runtime directory outside the experiment checkout. Preparation acquires the published adapter, records build/installation identities, resolves the reviewed binding and retains receipts. Live execution refuses to overwrite an existing final-run directory. A/B/C are assessed offline, not repeated as new native experiments. The new C+ run will have its own execution identity.
 
-The [retained review evidence directory](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4) contains:
+The [retained review evidence directory](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16) contains:
 
 - `attempts/g1/`: original Integration Result and binding artifact;
 - `final-run/`: full parsed capture, first retained and second fresh projections, assessments, adapter-decoded observations, reports and inner checksum manifests;
 - `r0-build-record.json`: original build record;
 - `receipt-excerpts.json`: explicitly derived review excerpts, with original receipt digests but local path fields omitted or made relative;
+- `cli-live.txt`, `cli-replay.txt`, `python-dependencies.redacted.txt` and `presentation-provenance.json`: derived presentation records and dependency inventory, with local path redactions and original/derivative digest links;
 - `SHA256SUMS`: shared-subset checksum manifest.
 
-From that directory, `sha256sum -c SHA256SUMS` checks the shared subset. The review subset is **not** an executable replay directory because the original guard receipt bytes required by the CLI digest check are not included. Do not pass off the excerpts as the original receipts or rewrite dependent digests to make them match. The local sealed source archive has SHA-256 `058a6af256982127fcf0542bfbc8072b9913b53d0a3a5c82dea847a8f982ebd7`; its publication and replay packaging are separate from the retained review subset.
+From that directory, `sha256sum -c SHA256SUMS` checks the shared subset. The review subset is **not** an executable replay directory because the original guard receipt bytes required by the CLI digest check are not included. The derived excerpts cannot substitute for the original receipts; dependent capture and assessment digests are intentionally preserved. The separate original 9 December review archive has SHA-256 `310c4f3790fa2d8269d2355403b36248f826750f30aa873db0b6c951f1c00fad`. The [3 December evidence](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4) is preserved unchanged; its earlier sealed archive has SHA-256 `058a6af256982127fcf0542bfbc8072b9913b53d0a3a5c82dea847a8f982ebd7`. Neither public subset includes all original receipt bytes.
 
-The consolidated local qualification reported 47/47 reader tests, 6/6 historical C+ tests, evaluator self-test and fixture integrity checks, together with the executed adapter-bound host-SIL path. These are reported local verification results; they are not flight qualification or independent final G1 acceptance. The PR description and the current README guides have been aligned to the December 3 experiment; the November 26 handoff and original reproduction instructions remain historical records. For the enhanced C+ result, use the consolidated reader guide and the dated retained evidence above.
+The 9 December offline run passed 69 tests (5 semantic delta, 6 historical C+, 51 reader and 7 console tests), plus the frozen evaluator self-test and fixture integrity checks. The local execution passed the guarded PoC binding delta, all four LinkHealth checkpoints, the original bounded verdicts, replay and evidence checksums. These are local results, not flight qualification or independent final G1 acceptance. The November 26 handoff and original 3 December reproduction path remain historical records. The consolidated reader guide and 9 December evidence are the primary references for the current candidate.
 
 ## 9. Proof boundary
 

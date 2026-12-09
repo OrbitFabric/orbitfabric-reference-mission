@@ -77,7 +77,7 @@ The Reference Mission is intentionally **contract-level**. It is not flight soft
 | Core inspection surfaces | Model Summary, Mission Snapshot, Entity Index, Relationship Manifest, dashboard/scenario-index/coverage surfaces and explicit FDIR relationship families. |
 | Generated integration artifacts | Runtime-facing C++17 contract bindings plus ground-facing dictionaries and review artifacts. |
 | Studio Preview 1 | Mission Atlas, Entity Explorer, Entity X-Ray, Relations/Context Map, Validation Findings, Operational State Map and Mode Focus. |
-| Engineering Stories | R1: flight/ground convergence. R2: offline PWNSAT projection and runtime accountability, no physical FlatSat run. R3: native EDS-cFS integration characterization. R4: locally executed host-SIL thermal evidence assessment, independent review pending. |
+| Engineering Stories | R1: flight/ground convergence. R2: offline PWNSAT projection and runtime accountability, no physical FlatSat run. R3: native EDS-cFS integration characterization. R4: host-SIL thermal evidence assessment rerun on OpenSVF v1.4.0, local CLI and replay passed; independent review pending. |
 
 ## Current scenario set
 

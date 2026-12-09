@@ -44,7 +44,7 @@ Gonçalo had encountered checks that passed even though OpenSVF was unable to re
 
 **OpenOBSW** is an open-source, flight-oriented onboard software stack written in portable C11 without dynamic allocation. It implements CCSDS Space Packets, PUS-C services, operational mode management, FDIR and attitude control. Its targets include a Linux host simulator and embedded implementations such as STM32H7 and MSP430. Its requirements and source-level verification are inspectable. Here the actual `obsw_sim` executable performs monitoring, event generation and SAFE entry. OpenOBSW is flight-oriented, not flight-proven.
 
-**OpenSVF** is an open-core, Python-based spacecraft Software Validation Facility. It combines equipment models, fault injection and PUS telecommand/telemetry infrastructure with a broader architecture supporting six-degree-of-freedom dynamics, FMI co-simulation and requirements-traceable validation campaigns. Its host pipe mode runs compiled onboard software as a subprocess receiving simulated sensor inputs and returning native responses. Here we use its thermal model and parsed-TM acquisition, not the complete dynamics, emulation or ground-station stack.
+**OpenSVF** is an open-source, Python-based spacecraft Software Validation Facility, with the entire repository licensed under Apache-2.0 from [v1.4.0](https://github.com/lipofefeyt/opensvf/releases/tag/v1.4.0). It combines equipment models, fault injection and PUS telecommand/telemetry infrastructure with a broader architecture supporting six-degree-of-freedom dynamics, FMI co-simulation and requirements-traceable validation campaigns. Its host pipe mode runs compiled onboard software as a subprocess receiving simulated sensor inputs and returning native responses. Here we use its thermal model and parsed-TM acquisition, not the complete dynamics, emulation or ground-station stack.
 
 The [OrbitFabric OpenOBSW/OpenSVF adapter](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter) connects the mission contract to native interfaces. Its supported operations include additive contract projection, verification projection and read-only bindings to existing native definitions. Only the latter is used here. A PoC-specific runner orchestrates the experiment, while a separate assessor evaluates admitted observations under a frozen policy. Neither is an upstream recovery capability.
 
@@ -64,9 +64,9 @@ The synthetic three-unit CubeSat demonstrator Mission Model contains one onboard
 
 Figure 2 makes the declared fault condition and its relationships visible. OrbitFabric Studio provides a useful way to inspect this semantic context; the representation brings the relevant fault and telemetry declarations together. The graph describes the model, not an observed state transition. The term recovery target here means entry into the protective mode SAFE, not clearance or permission to resume operations.
 
-![OrbitFabric Studio context map of the thermal fault and four declared relationships, with its threshold, target mode and monitored telemetry contract.](images/figure-2-declared-thermal-semantics.png)
+![Editorial illustration in the updated OrbitFabric Studio style: context map of the thermal fault, its four declared relationships, threshold, target mode and monitored telemetry contract.](images/figure-2-declared-thermal-semantics.png)
 
-*Figure 2. Declared thermal fault semantics of the validated G1 Mission Model. AI-assisted editorial reconstruction based on the original OrbitFabric Studio Context Map and Entity Inspector captures, with labels enlarged and relevant declared telemetry metadata brought together. It is not an unmodified runtime screenshot, execution trace or proof of recovery.*
+*Figure 2. Declared thermal fault semantics of the validated G1 Mission Model. AI-assisted editorial illustration in the updated OrbitFabric Studio visual style, showing the five entities and four declared relationships. It is not a runtime screenshot, execution trace or proof of recovery.*
 
 The temperature is represented in raw counts with a declared critical limit of 1250. In the native representation, the conversion is:
 
@@ -168,13 +168,13 @@ Five HK1 reports at 25 °C are therefore five observations of an onboard paramet
 
 The consolidated experiment records simulator-side temperature and validity writes separately from the native telemetry. This provides a way to inspect whether the stimulus continued throughout the observation interval, without pretending that the simulator's internal writes constitute independently captured sensor-wire data.
 
-A second improvement came from the packet sequence counters. In this pinned host implementation, the TM(3,25) housekeeping reports share one Service 3 (S3) sequence context. Other services use separate counters despite sharing the same application process identifier (APID). Treating APID alone as the continuity domain would therefore manufacture gaps that do not exist. Removing the three HK1 packets from the retained first window exposes interior gaps at sequence counts 45, 51 and 57. The intact source does not contain those gaps.
+A second improvement came from the packet sequence counters. In this pinned host implementation, the TM(3,25) housekeeping reports share one Service 3 (S3) sequence context. Other services use separate counters despite sharing the same application process identifier (APID). Treating APID alone as the continuity domain would therefore manufacture gaps that do not exist. Removing the three HK1 packets from the retained first window exposes interior gaps at sequence counts 45, 51 and 57. The intact source does not contain those gaps. From OpenOBSW v0.21, the TM store assigns packet sequence counts across the APID in downlink order. A newer implementation therefore requires an all-TM continuity check on APID `0x103`; the 16-bit PUS message type counter provides a secondary, per-service-context view. This experiment retains v0.20.
 
 A sequence discontinuity is evidence of an incomplete observed sequence within that context; it does not, on its own, identify the reason for the discontinuity. Nor does an internally contiguous span prove that every packet outside its observed boundaries was retained.
 
 The review also clarified the relationship between simulation time and onboard time (OBT). Their agreement in this host implementation is a consistency check, not independent clock verification: onboard time advances from the simulation's sensor-frame time deltas, and the listener records the tick in which the telemetry was acquired. On an asynchronous embedded target, generation and acquisition can occur in different scheduling intervals.
 
-There is a similar issue with negative event evidence. A temperature limit event is emitted when a monitored condition enters an out-of-limit state, not as a continuous assertion of health. Inferring non-recurrence from the absence of a new event requires a defensible observation interval, knowledge of the producer's monitoring semantics and confidence that the relevant stream was actually acquired. A zero drop counter describes what its implementation counts; it cannot establish that every observation required by a different downstream consumer survived retention.
+There is a similar issue with negative event evidence. A temperature limit event is emitted when a monitored condition enters an out-of-limit state, not as a continuous assertion of health. The S12 monitor runs on every simulator tick (10 Hz here), while HK1 is emitted at 1 Hz. A crossing detected between two housekeeping reports can therefore raise an event even when the reports alone would not reveal it. Inferring non-recurrence from the absence of a new event requires a defensible observation interval, knowledge of the producer's monitoring semantics and confidence that the relevant stream was actually acquired. A zero drop counter describes what its implementation counts; it cannot establish that every observation required by a different downstream consumer survived retention.
 
 The meaning of the reported value, its temporal semantics and the completeness of its retained history are separate engineering obligations. Source-level review made them explicit without changing the original question.
 
@@ -194,9 +194,9 @@ Between 10 and 11 simulated seconds, OpenSVF sends `TC(20,3)` for the adapter-re
 - `TM(20,2)`: parameter report;
 - `TM(1,7)`: telecommand completion.
 
-The Service 1 reports are correlated with the telecommand identity. The Service 20 report is associated with the requested parameter in the isolated single-request interval. It returns 650 raw counts, the value held on board.
+The Service 1 reports are correlated with the telecommand identity. The Service 20 report is associated with the requested parameter in the isolated single-request interval. It returns 650 raw counts from the same onboard parameter slot that HK1 reports.
 
-This establishes something quite specific: the onboard software accepted and completed the read-only request, and the expected parameter was reported in that exchange. It does not establish that the returned value is a new independent measurement, and it does not resolve the missing first-window observations.
+This establishes something quite specific: the onboard software accepted and completed the read-only request, and the expected parameter was reported in that exchange. It adds command-path and liveness evidence, not a second view of temperature. It does not establish that the returned value is a new independent measurement, and it does not resolve the missing first-window observations.
 
 The query does not enable housekeeping or cause thermal clearance. It establishes a correlated native exchange in response to the evidence deficit. The periodic reports would continue without it, and the single response cannot substitute for the new passive observation interval.
 
@@ -204,7 +204,7 @@ The simulator is not restarted. The first assessment completes without advancing
 
 | Simulated interval | Observation | Outcome |
 | --- | --- | --- |
-| 5-10 s | HK1 2/5; HK3 SAFE 5/5; three interior S3 gaps in the retained view | `INDETERMINATE` |
+| 5-10 s | Retained HK1 2/5; HK3 SAFE 5/5; three interior S3 gaps in the retained view | `INDETERMINATE` |
 | 10-11 s | One read-only parameter request; correlated acceptance, report and completion | Additional native evidence |
 | 11-16 s | HK1 5/5 at 650 raw; HK3 SAFE 5/5; contiguous observed S3 span | `ADMISSIBLE` |
 
@@ -212,9 +212,9 @@ Figure 4 shows the full source HK1 reports separately from those admitted to eac
 
 ![One continuous simulated timeline with an incomplete first window, a read-only query interval and a complete later window, with separate assessment verdicts.](images/figure-4-cplus-timeline.svg)
 
-*Figure 4. C+ preserves a single simulator lifecycle across two separately assessed passive windows and an isolated read-only parameter query. The original incomplete assessment remains indeterminate. The later admissible result applies only to the new observation window. The parameter query reports a held onboard value, not an independent sensor measurement.*
+*Figure 4. C+ preserves a single simulator lifecycle across two separately assessed passive windows and an isolated read-only parameter query. The original incomplete assessment remains indeterminate. The later admissible result applies only to the new observation window. The parameter query reports the same held onboard value as HK1, not an independent sensor measurement. The timeline is unchanged in the 9 December rerun.*
 
-The local run recorded 110 parsed telemetry packets, zero reported telemetry drops and four accepted and completed telecommands including setup. The simulator-side record contains 160 ticks and 640 temperature and validity port writes, with 110 ticks after fault clearance. Those writes include the tick-end mirrors of the two ports; they are not 640 independent sensor readings. A separate control checks the complete parsed post-clearance event stream, including the request interval; no parsed S5 events were observed there.
+The 9 December run recorded 110 parsed telemetry packets, zero reported telemetry drops and four accepted and completed telecommands including setup. All four recorded LinkHealth checkpoints reported zero missed TC synchronisation bytes. The simulator-side record contains 160 ticks and 640 temperature and validity port writes, with 110 ticks after fault clearance. Those writes include the tick-end mirrors of the two ports; they are not 640 independent sensor readings. A separate control checks the complete parsed post-clearance event stream, including the request interval; no parsed S5 events were observed there.
 
 The central result is not a transition from an unsafe spacecraft to a safe one. The simulated thermal fault had already cleared before the first assessment. Nor is it an automatic transition back to NOMINAL. No recovery command was issued in response to either assessment.
 
@@ -246,7 +246,7 @@ A/B/C isolate evidence availability under a fixed policy, not statistical fault-
 
 Several limits are equally important.
 
-The experiment exercises host software-in-the-loop, not a flight-qualified system. Its cadence and synchronisation assumptions are specific to the pinned implementations. OpenSVF 1.3.0 does not count missed telecommand synchronisation bytes in the same way as missed sensor-frame synchronisation; Gonçalo subsequently addressed that gap upstream, but the newer behaviour is not part of this run. The isolated request interval and exact Service 1 correlations constrain the claim; they do not erase the limitation.
+The experiment exercises host software-in-the-loop, not a flight-qualified system. Its cadence and synchronisation assumptions are specific to the pinned implementations. During review of this PoC, Gonçalo identified that OpenSVF v1.3.0 counted missing sensor-frame sync bytes but did not count missed TC sync bytes at all. His [upstream fix](https://github.com/lipofefeyt/opensvf/pull/219) merged on 27 November 2026 and was released in v1.4.0 on 29 November, before the original 3 December C+ execution. In response to his [further review](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6#issuecomment-7533055620), we repeated C+ on 9 December using v1.4.0 and the identical OpenOBSW v0.20 Release binary. The new acquisition admission requires an explicit zero `tc_syncs_missed` counter at both assessments and before and after the isolated TC. All four checkpoints pass; the thermal verdicts and native observations are unchanged. This improvement to producer-reported link health does not establish raw-wire completeness.
 
 The evidence comprises parsed telemetry, simulator-side writes and retained artifacts with unsigned checksums. It is not independently authenticated raw-wire evidence. The absence of observed contradictory events is not an unlimited proof that no recurrence occurred. Other spacecraft subsystems are outside the assessment. The cumulative SAFE-entry count proposed during review is not a mandatory verdict criterion; it could provide complementary evidence about re-entry in a wider interval but would not itself establish absence of thermal recurrence.
 
@@ -260,7 +260,7 @@ The distinction is not a weakness to hide. It is the reason the experiment is us
 
 The implementation is available in the open [Spacecraft Recovery Evidence PoC](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc), with the consolidated candidate retained in [PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). The [Technical Deep Dive](technical-deep-dive.md) documents exact source revisions, observation rules, data lineage, build identity and evidence files.
 
-The original A/B/C captures can be assessed offline. The C+ experiment can be executed in a new host-SIL workspace using the pinned upstream implementations and the published adapter acquired through the [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog). The [current Reference Project guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/b091f25a233ce2ecb750a8dd7b7f8820bf755e56/experiments/g1/README.md) provides the prerequisites and exact reproduction paths. After checking out the documented revision, the public-facing command is:
+The original A/B/C captures can be assessed offline. The C+ experiment can be executed in a new host-SIL workspace using the pinned upstream implementations and the published adapter acquired through the [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog). The [current Reference Project guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/README.md) provides the prerequisites and exact reproduction paths. After checking out the documented revision, the public-facing command is:
 
 ```bash
 ./experiments/g1/run.sh
@@ -268,13 +268,13 @@ The original A/B/C captures can be assessed offline. The C+ experiment can be ex
 
 The console prepares the isolated environment, acquires the released adapter, resolves the native binding, runs the experiment and presents the resulting bounded assessments. It also provides a replay mode for a complete retained work root. The CLI exposes the relevant engineering information rather than reducing the result to a green or red test indicator: the native resource identities, the anomaly, the coverage deficit, the read-only request and the fresh observation window. Detailed execution logs and retained evidence remain available for deeper inspection.
 
-Figure 5 shows a successful replay of the actual retained local execution. It does not show a new simulator run. The review subset published in the PoC contains original observations and derived receipt excerpts for inspection, not the complete original receipts required for exact replay.
+Figure 5 shows a successful replay of the actual retained local execution. It does not show a new simulator run. The [recorded console transcript](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16/cli-replay.txt) is also available in the PoC repository. The review subset published in the PoC contains original observations and derived receipt excerpts for inspection, not the complete original receipts required for exact replay.
 
 ![Recorded CLI output showing the pinned environment, fault, first indeterminate assessment, parameter query, later admissible assessment and explicit limitations.](images/figure-5-cli-replay.png)
 
-*Figure 5. Recorded output of the Reference Project CLI replay for run `g1-cplus-ad7a0ff089f4`. Retained evidence is inspected without executing the simulator. The original console output is arranged in two columns; personal workspace paths are redacted. Both assessments retain their individual thermal scope.*
+*Figure 5. Recorded output of the Reference Project CLI replay for run `g1-cplus-db3c1d041d16`. Retained evidence is inspected without executing the simulator. The original console output is arranged in two columns; personal workspace paths are redacted. Both assessments retain their individual thermal scope.*
 
-The consolidated local run of 3 December 2026 used OpenOBSW v0.20, OpenSVF v1.3.0, Core 1.3.0 for the mission input contract and adapter v0.1.2. Gonçalo independently reproduced the historical Release simulator binary identity during his review. The enhanced C+ run itself passed locally using the underlying reader workflow; the user-facing console replay and its presentation tests were verified separately. Independent reproduction, a full live execution through the consolidated CLI from a clean checkout and joint acceptance of the enhanced run remain pending. The reproduction procedure and evidence limitations are detailed in the [Technical Deep Dive](technical-deep-dive.md).
+The original [3 December C+ run](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/evidence/g1-cplus-ad7a0ff089f4) used OpenSVF v1.3.0. The [9 December rerun](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16) retains OpenOBSW v0.20, Core 1.3.0 for the mission input contract, the released adapter v0.1.2 and the frozen thermal policy. It uses OpenSVF v1.4.0 and a PoC-specific admission extension for the new native source pin and TC-sync counter. Gonçalo independently reproduced the pinned Release simulator binary identity during his review; the rerun matches that hash. The full public CLI passed end to end from a clean checkout, followed by read-only replay. Independent reproduction of the new run and joint acceptance remain pending. The reproduction procedure and evidence limitations are detailed in the [Technical Deep Dive](technical-deep-dive.md).
 
 The collaboration also leaves useful questions for future work: how a versioned evidence interface could describe missing or uncertain observations, how evidence requirements should evolve across subsystem boundaries, and how an operations tool might expose the precise reason why a decision remains unsupported. Those are opportunities for separate engineering work, not capabilities claimed by this experiment.
 
@@ -296,11 +296,12 @@ A recovery decision must be accountable not only for the answer it gives, but al
 
 ### Acknowledgements and project resources
 
-This investigation builds on the development of OpenOBSW and OpenSVF by their creator and maintainer, Gonçalo Dessin das Graças, and his source-level technical review of the experimental design, native telemetry, timing and evidence boundaries. His review informed the active re-observation request, the separation of stimulus from held onboard values, sequence continuity checks and the treatment of later observation windows. OrbitFabric and Gonçalo's projects retain their own ownership and maintenance responsibilities.
+This investigation builds on the development of OpenOBSW and OpenSVF by their creator and maintainer, Gonçalo Dessin das Graças, and his source-level technical review of the experimental design, native telemetry, timing and evidence boundaries. His review informed the active re-observation request, the separation of stimulus from held onboard values, sequence continuity checks, the treatment of later observation windows and the explicit accounting of missed TC sync bytes, which he implemented upstream in OpenSVF. OrbitFabric and Gonçalo's projects retain their own ownership and maintenance responsibilities.
 
 - [OrbitFabric Core](https://github.com/OrbitFabric/orbitfabric)
 - [OrbitFabric OpenOBSW/OpenSVF adapter](https://github.com/OrbitFabric/orbitfabric-openobsw-opensvf-adapter)
 - [OrbitFabric Adapter Catalog](https://github.com/OrbitFabric/orbitfabric-adapter-catalog)
 - [OpenOBSW](https://github.com/lipofefeyt/openobsw) · [OpenSVF](https://github.com/lipofefeyt/opensvf)
+- Versioned documentation: [OpenOBSW v0.20](https://openobsw.readthedocs.io/en/v0.20/) · [OpenSVF v1.4.0](https://opensvf.readthedocs.io/en/v1.4.0/)
 - [Experimental review and technical discussion](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6)
 - [Technical Deep Dive](technical-deep-dive.md)

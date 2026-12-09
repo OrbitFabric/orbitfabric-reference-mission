@@ -172,11 +172,11 @@ The source-native P3 verdict is **CHARACTERIZATION PASS** with prospective autom
 
 ## R4 - SAFE Is Not Ready
 
-R4 examines the distinction between spacecraft behavior, admitted observations and a bounded recovery assessment through a host-SIL collaboration with Gonçalo Dessin das Graças, creator and maintainer of OpenOBSW and OpenSVF. The consolidated experiment passed locally; clean-checkout live CLI reproduction and independent joint acceptance remain pending.
+R4 examines the distinction between spacecraft behavior, admitted observations and a bounded recovery assessment through a host-SIL collaboration with Gonçalo Dessin das Graças, creator and maintainer of OpenOBSW and OpenSVF. The 9 December C+ rerun on OpenSVF v1.4.0 passed locally through the public CLI from a clean checkout, followed by replay. Independent reproduction and joint acceptance remain pending.
 
 - [Read the R4 Engineering Story](docs/engineering-stories/r4-safe-is-not-ready/index.md)
 - [Inspect the R4 Technical Deep Dive](docs/engineering-stories/r4-safe-is-not-ready/technical-deep-dive.md)
-- [Inspect the R4 Reference Project guide and visual provenance](engineering-stories/04-safe-is-not-ready/)
+- [Inspect the R4 Reference Project guide](engineering-stories/04-safe-is-not-ready/reference-project/README.md)
 
 
 ## Repository layout
