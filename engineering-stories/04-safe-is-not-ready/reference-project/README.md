@@ -13,7 +13,7 @@ git checkout --detach 358955540ccc86d1dee8d16fd62acba1a5a26dcf
 ./experiments/g1/run.sh
 ```
 
-The 9 December 2026 run `g1-cplus-db3c1d041d16` passed locally through the full public CLI from a clean checkout of `c6d2522aa2719059832de76224caabb9a9fbfd47`, followed by read-only replay. OpenSVF v1.4.0 was used with the same OpenOBSW v0.20 Release binary, released adapter v0.1.2 and frozen policy. The consolidated commit above preserves the tested implementation. Independent reproduction and joint acceptance remain pending.
+The 9 December 2026 run `g1-cplus-db3c1d041d16` passed locally through the full public CLI from a clean checkout of `c6d2522aa2719059832de76224caabb9a9fbfd47`, followed by read-only replay. OpenSVF v1.4.0 was used with the same OpenOBSW v0.20 Release binary, released adapter v0.1.2 and frozen policy. The consolidated commit above preserves the tested implementation and is reachable from PoC main through merged PR #6. Final maintainer source-level and editorial review approved publication on 24 December 2026; an independent execution of the complete C+ rerun is not claimed.
 
 For exact replay of a complete retained work root, use `./experiments/g1/run.sh --replay /absolute/path/to/work-root`. The [public review evidence subset](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1/evidence/g1-cplus-db3c1d041d16) is intended for inspection and cannot serve as an exact replay directory: original guard receipt bytes are not included. Verify its provided checksums without rewriting evidence.
 
