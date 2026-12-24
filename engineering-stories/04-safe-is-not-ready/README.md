@@ -2,7 +2,7 @@
 
 This directory accompanies the fourth OrbitFabric Engineering Story, an evidence-centred spacecraft recovery investigation with Gonçalo Dessin das Graças, creator and maintainer of OpenOBSW and OpenSVF.
 
-Status: review candidate. The 9 December 2026 C+ rerun on OpenSVF v1.4.0 passed locally through the public CLI from a clean checkout, followed by replay. The original 3 December evidence is preserved. Independent reproduction and joint acceptance remain pending. The assessment does not authorize SAFE exit or operational recovery.
+Status (2026-12-24): approved for Engineering Story publication following final OpenOBSW/OpenSVF maintainer source-level and editorial review. The 9 December C+ rerun on OpenSVF v1.4.0 passed locally through the public CLI from a clean checkout, followed by replay. The original 3 December evidence is preserved. Independent execution of the full C+ rerun is not claimed. The assessment does not authorize SAFE exit or operational recovery.
 
 ## Reading path
 
