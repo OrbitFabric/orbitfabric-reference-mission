@@ -2,7 +2,7 @@
 
 OrbitFabric Engineering Stories are reproducible technical investigations built around real engineering questions.
 
-They complement the Reference Mission tutorial rather than replace it. The Reference Mission provides a shared canonical mission model; each Engineering Story selects a meaningful slice of that model and exercises it against a concrete engineering problem, toolchain, runtime, or integration boundary.
+They complement the Reference Mission tutorial rather than replace it. The Reference Mission provides a shared canonical mission model; each Engineering Story exercises a bounded mission model or mission slice against a concrete engineering problem, toolchain, runtime, or integration boundary.
 
 Every Engineering Story has two required layers:
 
@@ -70,3 +70,13 @@ The published product's historical P0-P3 native evidence is inspectable through 
 - [Read R3: One Bit, Zero Telemetry, and an Unknown Command That Ran](r3-eds-cfs/index.md)
 - [Inspect R3 Technical Deep Dive](r3-eds-cfs/technical-deep-dive.md)
 - [R3 native source and retained evidence index](https://github.com/OrbitFabric/orbitfabric-reference-mission/tree/main/engineering-stories/03-standards-backed-path-to-cfs)
+
+## R4: SAFE Is Not Ready
+
+The fourth Engineering Story examines what a spacecraft's reported SAFE mode and available telemetry can actually establish about thermal recovery. It combines OrbitFabric, OpenOBSW and OpenSVF in a collaborative host-SIL experiment using a dedicated synthetic thermal demonstrator, rather than a slice of the canonical Reference Mission.
+
+The December 9, 2026 C+ rerun on OpenSVF v1.4.0 passed locally through the public CLI from a clean checkout; the original December 3 evidence is retained. It distinguishes a supported thermal violation, supported clearance and incomplete retained evidence, and demonstrates a separate later assessment after a native read-only observation request. Final maintainer source-level and editorial review approved publication on 24 December 2026; independent end-to-end reproduction of C+ is not claimed, and the result does not authorize SAFE exit or operational recovery.
+
+- [Read the R4 Engineering Story](r4-safe-is-not-ready/index.md)
+- [Inspect the R4 Technical Deep Dive](r4-safe-is-not-ready/technical-deep-dive.md)
+- [Inspect the pinned executable Reference Project](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/358955540ccc86d1dee8d16fd62acba1a5a26dcf/experiments/g1)

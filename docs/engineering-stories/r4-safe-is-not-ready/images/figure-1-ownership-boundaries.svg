@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+<title id="title">Ownership boundaries</title>
+<desc id="desc">OrbitFabric Core and the released adapter resolve mission semantics against existing native definitions. The PoC runner uses the binding while OpenSVF supplies simulated input and receives native telemetry from OpenOBSW. Retained parsed telemetry and stimulus records support separate admission and supplemental checks. Only the admitted observation view, assessment window and reported link health enter the frozen evaluator. The output is a bounded thermal verdict, not a recovery command.</desc>
+<defs><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#176A94"/></marker></defs>
+<defs><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#176B58"/></marker></defs>
+<defs><marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0B1624"/></marker></defs>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="8" rx="0" fill="#0B1624" stroke="none" stroke-width="1"/>
+<text x="44" y="66" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700" fill="#0B1624" text-anchor="start">Ownership boundaries</text>
+<text x="44" y="109" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#176A94" text-anchor="start">SEMANTIC CONTRACT</text>
+<path d="M360 103 H1396" fill="none" stroke="#CBD6E0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="44" y="130" width="300" height="102" rx="8" fill="#EAF3F8" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="45" y="131" width="5" height="100" rx="2" fill="#176A94" stroke="none" stroke-width="1"/>
+<text x="62" y="162" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#176A94" text-anchor="start">OrbitFabric Core</text>
+<text x="62" y="188" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Mission Model</text>
+<text x="62" y="211" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Validated mission semantics</text>
+<rect x="394" y="130" width="266" height="102" rx="8" fill="#FFFFFF" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="395" y="131" width="5" height="100" rx="2" fill="#176A94" stroke="none" stroke-width="1"/>
+<text x="412" y="162" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#176A94" text-anchor="start">Integration Input Set</text>
+<text x="412" y="188" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Core-owned contract</text>
+<rect x="710" y="130" width="290" height="102" rx="8" fill="#EAF3F8" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="711" y="131" width="5" height="100" rx="2" fill="#176A94" stroke="none" stroke-width="1"/>
+<text x="728" y="162" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#176A94" text-anchor="start">OrbitFabric Adapter</text>
+<text x="728" y="188" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">v0.1.2 | Binding profile</text>
+<text x="728" y="211" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Existing native SRDB inputs</text>
+<rect x="1050" y="130" width="346" height="102" rx="8" fill="#FFFFFF" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="1051" y="131" width="5" height="100" rx="2" fill="#176A94" stroke="none" stroke-width="1"/>
+<text x="1068" y="162" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#176A94" text-anchor="start">Native binding artifact</text>
+<text x="1068" y="188" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">With Integration Result</text>
+<text x="1068" y="211" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">No identifiers allocated</text>
+<path d="M349 181 H387" fill="none" stroke="#176A94" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<path d="M665 181 H703" fill="none" stroke="#176A94" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<path d="M1005 181 H1043" fill="none" stroke="#176A94" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<text x="44" y="284" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#176B58" text-anchor="start">NATIVE HOST-SIL EXECUTION</text>
+<path d="M370 278 H1396" fill="none" stroke="#CBD6E0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="44" y="305" width="300" height="130" rx="8" fill="#EAF5F0" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="45" y="306" width="5" height="128" rx="2" fill="#176B58" stroke="none" stroke-width="1"/>
+<text x="62" y="337" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#176B58" text-anchor="start">OpenOBSW</text>
+<text x="62" y="363" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Host simulator</text>
+<text x="62" y="386" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">S12 monitoring, S5 events</text>
+<text x="62" y="409" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Mode management</text>
+<rect x="550" y="305" width="336" height="130" rx="8" fill="#EAF5F0" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="551" y="306" width="5" height="128" rx="2" fill="#176B58" stroke="none" stroke-width="1"/>
+<text x="568" y="337" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#176B58" text-anchor="start">OpenSVF</text>
+<text x="568" y="363" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Thermal equipment model</text>
+<text x="568" y="386" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Fault stimulus</text>
+<text x="568" y="409" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Native TM acquisition</text>
+<rect x="1050" y="305" width="346" height="130" rx="8" fill="#FFFFFF" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="1051" y="306" width="5" height="128" rx="2" fill="#0B1624" stroke="none" stroke-width="1"/>
+<text x="1068" y="337" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#0B1624" text-anchor="start">PoC runner / reader</text>
+<text x="1068" y="363" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Fixture orchestration</text>
+<text x="1068" y="386" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Binding-aware decoding</text>
+<text x="1068" y="409" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Observation cross-check</text>
+<path d="M1223 232 V299" fill="none" stroke="#176A94" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<text x="1238" y="263" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#176A94" text-anchor="start">Bindings</text>
+<path d="M544 349 H351" fill="none" stroke="#176B58" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="447" y="337" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#176B58" text-anchor="middle">Sensor input + TC</text>
+<path d="M351 396 H544" fill="none" stroke="#176B58" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="447" y="384" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#176B58" text-anchor="middle">Native TM</text>
+<path d="M1044 370 H893" fill="none" stroke="#0B1624" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+<text x="969" y="356" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#0B1624" text-anchor="middle">Fixture control</text>
+<path d="M627 435 V475 H126 V557" fill="none" stroke="#0B1624" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+<text x="375" y="465" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#0B1624" text-anchor="middle">Parsed TM + link health</text>
+<path d="M807 435 V516 H320 V557" fill="none" stroke="#0B1624" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+<text x="560" y="506" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#0B1624" text-anchor="middle">Simulator-side stimulus record</text>
+<rect x="44" y="563" width="365" height="166" rx="8" fill="#FFFFFF" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="45" y="564" width="5" height="164" rx="2" fill="#0B1624" stroke="none" stroke-width="1"/>
+<text x="62" y="595" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#0B1624" text-anchor="start">Retained evidence</text>
+<text x="62" y="621" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Full parsed TM capture</text>
+<text x="62" y="644" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Selected observation views</text>
+<text x="62" y="667" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Link health and stimulus record</text>
+<rect x="484" y="563" width="310" height="166" rx="8" fill="#FFFFFF" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="485" y="564" width="5" height="164" rx="2" fill="#0B1624" stroke="none" stroke-width="1"/>
+<text x="502" y="595" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#0B1624" text-anchor="start">Evidence admission</text>
+<text x="502" y="621" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Source/view fidelity</text>
+<text x="502" y="644" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Input validation</text>
+<text x="502" y="667" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Selected input envelope</text>
+<rect x="900" y="563" width="496" height="166" rx="8" fill="#FBF3E2" stroke="#CBD6E0" stroke-width="1.3"/>
+<rect x="901" y="564" width="5" height="164" rx="2" fill="#93631A" stroke="none" stroke-width="1"/>
+<text x="918" y="595" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#93631A" text-anchor="start">Frozen evaluator v0.4</text>
+<text x="918" y="621" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Admitted TM observations only</text>
+<text x="918" y="644" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="start">Window + reported link health</text>
+<rect x="919" y="665" width="458" height="44" rx="5" fill="#FFFFFF" stroke="#CBD6E0" stroke-width="1"/>
+<text x="1148" y="693" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#93631A" text-anchor="middle">Bounded thermal verdict</text>
+<path d="M415 646 H477" fill="none" stroke="#0B1624" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+<path d="M800 646 H893" fill="none" stroke="#0B1624" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+<text x="847" y="612" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#0B1624" text-anchor="middle">Admitted</text>
+<text x="847" y="631" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#0B1624" text-anchor="middle">view</text>
+<path d="M44 756 H1396" fill="none" stroke="#CBD6E0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="44" y="784" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#176A94" text-anchor="start">Semantic binding</text>
+<path d="M202 778 H248" fill="none" stroke="#176A94" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="310" y="784" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#176B58" text-anchor="start">Native execution</text>
+<path d="M466 778 H512" fill="none" stroke="#176B58" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="574" y="784" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#0B1624" text-anchor="start">Evidence flow</text>
+<path d="M705 778 H751" fill="none" stroke="#0B1624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1396" y="784" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#526478" text-anchor="end">No recovery authority</text>
+</svg>
